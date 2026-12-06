@@ -8,11 +8,15 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Cpu,
   Github,
   Linkedin,
   Mail,
   MapPin,
   Menu,
+  Network,
+  Plug,
+  Server,
   Sparkles,
   X,
 } from "lucide-react";
@@ -28,6 +32,15 @@ const nav = [
   { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "#contact" },
 ];
+const heroStickers = [
+  { label: "AI Agents", Icon: Sparkles },
+  { label: "MCP & Tools", Icon: Plug },
+  { label: "55M+ Scale", Icon: Server },
+  { label: "Factory AI", Icon: Cpu },
+  { label: "ML Systems", Icon: Network },
+];
+const [firstName, ...surname] = profile.name.split(" ");
+
 function SectionTitle({
   title,
   description,
@@ -148,7 +161,9 @@ export default function Portfolio() {
                 <span className="hero-badge">Role · AI Software Engineer</span>
                 <span className="hero-badge">Based in · San Francisco, CA</span>
               </div>
-              <h1>{profile.name}</h1>
+              <h1>
+                {firstName} <em>{surname.join(" ")}</em>
+              </h1>
               <p className="hero-intro">{profile.title}</p>
               <p className="hero-description">{profile.tagline}</p>
               <div className="hero-buttons">
@@ -160,6 +175,13 @@ export default function Portfolio() {
                 </a>
               </div>
             </div>
+            <ul className="hero-stickers" aria-hidden="true">
+              {heroStickers.map(({ label, Icon }) => (
+                <li className="hero-sticker" key={label}>
+                  <Icon size={18} /> {label}
+                </li>
+              ))}
+            </ul>
           </section>
           <section id="experience" className="section wrap">
             <Reveal>

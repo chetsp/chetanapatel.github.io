@@ -3510,3 +3510,138 @@ em {
     justify-content: flex-start;
   }
 }
+
+.hero {
+  position: relative;
+}
+.hero h1 > em {
+  font-family: "Instrument Serif", Georgia, serif;
+  color: #f25c43;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.hero-stickers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.hero-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--lilac);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  rotate: -6deg;
+}
+.hero-sticker:nth-child(2) {
+  background: var(--lemon);
+  rotate: 7deg;
+}
+.hero-sticker:nth-child(3) {
+  background: var(--mint);
+  rotate: 5deg;
+}
+.hero-sticker:nth-child(4) {
+  background: var(--coral);
+  rotate: -5deg;
+}
+.hero-sticker:nth-child(5) {
+  background: var(--sky);
+  rotate: 5deg;
+}
+@media (min-width: 1080px) {
+  .hero {
+    grid-template-columns: 145px minmax(0, 1fr) 145px;
+    column-gap: 22px;
+  }
+  .hero-content {
+    grid-column: 2;
+  }
+  .hero-stickers {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-sticker {
+    position: absolute;
+  }
+  .hero-sticker:nth-child(1) {
+    top: 30%;
+    left: 7px;
+  }
+  .hero-sticker:nth-child(2) {
+    top: 28%;
+    right: 7px;
+  }
+  .hero-sticker:nth-child(3) {
+    top: 55%;
+    left: 13px;
+  }
+  .hero-sticker:nth-child(4) {
+    top: 51%;
+    right: 0;
+  }
+  .hero-sticker:nth-child(5) {
+    top: 77%;
+    right: 22px;
+  }
+}
+@media (max-width: 1079px) {
+  .hero {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 4px;
+  }
+  .hero-content {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .hero-stickers {
+    display: contents;
+  }
+  .hero-sticker {
+    grid-row: 3;
+    justify-self: center;
+    align-self: center;
+    grid-column: span 2;
+  }
+  .hero-sticker:nth-child(-n + 2) {
+    grid-row: 1;
+    grid-column: span 3;
+  }
+}
+@media (max-width: 480px) {
+  .hero-sticker {
+    padding: 6px 5px;
+    gap: 3px;
+    font-size: 10px;
+  }
+  .hero-sticker svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sticker {
+    animation: hero-sticker-float 5s ease-in-out infinite alternate;
+  }
+  .hero-sticker:nth-child(even) {
+    animation-delay: -2s;
+  }
+}
+@keyframes hero-sticker-float {
+  from {
+    translate: 0 -2px;
+  }
+  to {
+    translate: 0 3px;
+  }
+}
