@@ -10,6 +10,8 @@ import {
   Copy,
   Github,
   Linkedin,
+  Mail,
+  MapPin,
   Menu,
   Sparkles,
   X,
@@ -143,9 +145,7 @@ export default function Portfolio() {
           <section className="hero wrap" id="home">
             <div className="hero-content">
               <div className="hero-badges">
-                <span className="hero-badge">
-                  Role · Member of Technical Staff
-                </span>
+                <span className="hero-badge">Role · AI Software Engineer</span>
                 <span className="hero-badge">Based in · San Francisco, CA</span>
               </div>
               <h1>{profile.name}</h1>
@@ -329,39 +329,80 @@ export default function Portfolio() {
           </section>
           <section id="contact" className="section wrap contact-section">
             <Reveal>
-              <h2>Get in Touch</h2>
-              <p>
-                Contact me about software engineering and applied AI roles, or
-                questions about my projects.
-              </p>
-              <div className="email-row">
-                <a href={`mailto:${profile.email}`}>
-                  {profile.email}
-                  <ArrowUpRight size={22} />
+              <SectionTitle
+                eyebrow="SAY HELLO"
+                title={
+                  <>
+                    Let&apos;s <em>Connect</em>
+                  </>
+                }
+                description="Contact me about software engineering and applied AI roles, or questions about my projects."
+              />
+              <span className="contact-location">
+                <MapPin size={14} aria-hidden="true" /> San Francisco, CA, USA
+              </span>
+              <div className="contact-grid">
+                {[
+                  {
+                    title: "Email",
+                    description: "Best for project inquiries",
+                    href: `mailto:${profile.email}`,
+                    Icon: Mail,
+                  },
+                  {
+                    title: "LinkedIn",
+                    description: "Professional networking",
+                    href: profile.linkedin,
+                    Icon: Linkedin,
+                  },
+                  {
+                    title: "GitHub",
+                    description: "Code repositories",
+                    href: profile.github,
+                    Icon: Github,
+                  },
+                ].map(({ title, description, href, Icon }) => (
+                  <a
+                    className="contact-card panel"
+                    href={href}
+                    key={title}
+                    target={title === "Email" ? undefined : "_blank"}
+                    rel={title === "Email" ? undefined : "noreferrer"}
+                  >
+                    <span className="contact-card-icon">
+                      <Icon size={21} aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight
+                      className="contact-card-arrow"
+                      size={19}
+                      aria-hidden="true"
+                    />
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </a>
+                ))}
+              </div>
+              <div className="contact-actions">
+                <a className="button secondary" href={profile.resume} download>
+                  <ArrowDownToLine size={16} aria-hidden="true" /> Résumé
                 </a>
-                <button onClick={copy} aria-label="Copy email address">
-                  {copied ? <Check size={17} /> : <Copy size={17} />}
+                <button
+                  className="button secondary"
+                  type="button"
+                  onClick={copy}
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <Check size={16} aria-hidden="true" />
+                  ) : (
+                    <Copy size={16} aria-hidden="true" />
+                  )}
+                  Copy email address
                 </button>
               </div>
               <span className="copy-status" role="status">
                 {copied ? "Copied!" : copyError}
               </span>
-              <div className="social-links">
-                <a href={profile.github} target="_blank" rel="noreferrer">
-                  <Github size={16} />
-                  GitHub
-                  <ArrowUpRight size={13} />
-                </a>
-                <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                  <Linkedin size={16} />
-                  LinkedIn
-                  <ArrowUpRight size={13} />
-                </a>
-                <a href={profile.resume} download>
-                  <ArrowDownToLine size={16} />
-                  Résumé
-                </a>
-              </div>
             </Reveal>
           </section>
         </main>
