@@ -1,6 +1,6 @@
 # Chetana Patel — Software & Applied AI Engineer
 
-A dark, responsive developer portfolio built with Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, Lucide, and locally bundled Inter/Sora fonts.
+A responsive developer portfolio with light and dark themes built with Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, Lucide, and locally bundled Inter and Bricolage Grotesque fonts.
 
 ## Develop
 
@@ -83,7 +83,7 @@ For the exported GitHub Pages site, run the smoke test with `STATIC_SITE=true` a
 
 ## Light and dark themes
 
-The navigation toggle (also present on case study pages) uses `next-themes` with a class on `<html>`, a dark default, and system preference disabled. The selection is persisted in localStorage. The provider’s inline script applies a saved theme before hydration. Icons are selected with CSS so they match the pre-paint theme without a mounted-state delay.
+The navigation toggle (also present on case study pages) uses `next-themes` with a class on `<html>`, a light default, and system preference disabled. The selection is persisted in localStorage. The provider’s inline script applies a saved theme before hydration. Icons are selected with CSS so they match the pre-paint theme without a mounted-state delay.
 
 All component colors use the dark `:root` and light `:root.light` tokens in `src/app/globals.css`. Light mode uses white page backgrounds, off-white cards, dark zinc text, and darker green accents for readable buttons and links.
 

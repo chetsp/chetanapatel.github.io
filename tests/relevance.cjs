@@ -20,8 +20,9 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base);
   await page.waitForLoadState("networkidle");
+  assert.equal(await page.locator("h1").innerText(), "Chetana Patel");
   assert.equal(
-    await page.locator("h1").innerText(),
+    await page.locator(".hero-intro").innerText(),
     "Software & Applied AI Engineer",
   );
   assert.match(
@@ -88,7 +89,10 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
     origin: new URL(base).origin,
   });
   await page.getByRole("button", { name: "Copy email address" }).click();
-  assert.equal(await page.locator(".copy-status").innerText(), "Copied!");
+  await page
+    .locator(".copy-status")
+    .getByText("Copied!", { exact: true })
+    .waitFor();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
     "patelkchetana@gmail.com",
@@ -133,7 +137,7 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
   assert.equal(llms.status(), 200);
   const text = await llms.text();
   for (const value of [
-    "Chetana Kamraj Patel",
+    "Chetana Patel",
     "Tesla",
     "Bank of America",
     "George Mason University",

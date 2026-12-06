@@ -6,7 +6,6 @@ import {
   ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
-  Braces,
   Check,
   Code2,
   Copy,
@@ -34,23 +33,16 @@ import ExperienceTimeline from "./experience-timeline";
 import ExperienceLogos from "./experience-logos";
 import Capabilities from "./capabilities";
 import EngineeringPrinciples from "./engineering-principles";
-const nav = ["About", "Experience", "Work", "Skills", "Assistant", "Contact"];
+const nav = ["Experience", "Skills", "Work", "About", "Assistant", "Contact"];
 function SectionTitle({
-  number,
-  label,
   title,
   description,
 }: {
-  number: string;
-  label: string;
   title: string;
   description?: string;
 }) {
   return (
     <div className="section-heading">
-      <div className="eyebrow">
-        <span>{number}</span> {label}
-      </div>
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </div>
@@ -194,17 +186,15 @@ export default function Portfolio() {
         </header>
         <main id="main">
           <section className="hero wrap" id="home">
-            <div className="hero-grid-bg" aria-hidden="true" />
             <div className="hero-content">
               <div className="availability">
                 <span className="status-dot" />
                 Open to full-time Software & Applied AI roles
                 <ArrowUpRight size={12} />
               </div>
-              <p className="hero-intro">HELLO, I’M CHETANA KAMRAJ PATEL</p>
-              <h1>{profile.title}</h1>
+              <h1>{profile.name}</h1>
+              <p className="hero-intro">{profile.title}</p>
               <p className="hero-description">{profile.tagline}</p>
-              <HiringLenses value={lens} onChange={setLens} />
               <div className="hero-buttons">
                 <a href="#work" className="button primary">
                   Explore my work <ArrowUpRight size={16} />
@@ -214,49 +204,7 @@ export default function Portfolio() {
                 </a>
               </div>
             </div>
-            <div
-              className="system-visual"
-              aria-label="Engineering focus: context, reasoning, reliable systems"
-            >
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="orbit orbit-three" />
-              <div className="visual-line horizontal" />
-              <div className="visual-line vertical" />
-              <div className="system-core">
-                <Braces size={42} strokeWidth={1.3} />
-              </div>
-              <div className="system-node node-one">
-                <span className="node-symbol">
-                  <Sparkles size={17} />
-                </span>
-                <div>
-                  <strong>Agent workflows</strong>
-                  <small>Typed inputs and validation</small>
-                </div>
-                <i />
-              </div>
-              <div className="system-node node-two">
-                <span className="node-symbol">
-                  <Database size={17} />
-                </span>
-                <div>
-                  <strong>Financial data platforms</strong>
-                  <small>55M+ daily calculations</small>
-                </div>
-                <i />
-              </div>
-              <div className="system-node node-three">
-                <span className="node-symbol">
-                  <Code2 size={17} />
-                </span>
-                <div>
-                  <strong>Backend services</strong>
-                  <small>Processing, APIs, and event streams</small>
-                </div>
-                <i />
-              </div>
-            </div>
+            <HiringLenses value={lens} onChange={setLens} />
             <div className="metrics">
               {heroMetrics.map((m) => (
                 <a
@@ -276,73 +224,9 @@ export default function Portfolio() {
             </div>
           </section>
           <ExperienceLogos />
-          <section id="about" className="section wrap">
-            <Reveal>
-              <SectionTitle
-                number="01"
-                label="BACKGROUND"
-                title="Engineering Background & Focus"
-                description="My background includes financial data processing, manufacturing software, and applied AI applications."
-              />
-            </Reveal>
-            <Reveal className="bento">
-              <article className="bento-main panel">
-                <span className="tiny-label">
-                  <Code2 size={14} /> ENGINEERING APPROACH
-                </span>
-                <h3>Backend systems and applied AI</h3>
-                <p>
-                  I build distributed processing systems, backend services, and
-                  AI-assisted workflows. At Bank of America, my work covered
-                  task scheduling, financial calculations, event streams, and
-                  margin processing.
-                </p>
-                <p>
-                  My engineering priorities are explicit data contracts,
-                  predictable failure handling, and enough operational
-                  visibility to diagnose problems after deployment.
-                </p>
-                <a href={profile.resume} download className="inline-link">
-                  Download my résumé <ArrowUpRight size={14} />
-                </a>
-              </article>
-              <article className="panel focus-panel">
-                <span className="tiny-label">
-                  <Sparkles size={14} /> CURRENT FOCUS
-                </span>
-                <h3>Agent workflows and tool integration</h3>
-                <p>
-                  I’m focused on typed extraction, retrieval, MCP tool
-                  integration, and evaluations. I use validation and human
-                  review where an agent’s output can change an operational
-                  workflow.
-                </p>
-                <div className="mini-pipeline">
-                  <span>Context</span>
-                  <ArrowRight size={12} />
-                  <span>Reason</span>
-                  <ArrowRight size={12} />
-                  <span>Act</span>
-                </div>
-              </article>
-              <article className="panel education-panel">
-                <GraduationCap size={25} />
-                <div>
-                  <span className="tiny-label">ALWAYS LEARNING</span>
-                  <h3>M.S. Computer Science</h3>
-                  <p>George Mason University</p>
-                  <small>Machine Learning concentration</small>
-                </div>
-                <span className="education-year">2026</span>
-              </article>
-              <EngineeringPrinciples />
-            </Reveal>
-          </section>
           <section id="experience" className="section wrap">
             <Reveal>
               <SectionTitle
-                number="02"
-                label="PROFESSIONAL EXPERIENCE"
                 title="Experience & Education"
                 description="Roles, responsibilities, and the systems I worked on."
               />
@@ -357,12 +241,19 @@ export default function Portfolio() {
               </a>
             </div>
           </section>
+          <section id="skills" className="section wrap">
+            <Reveal>
+              <SectionTitle
+                title="Tools, Skills & Capabilities"
+                description="Four areas of engineering practice, with the tools and implementation details behind them."
+              />
+            </Reveal>
+            <Capabilities />
+          </section>
           <section id="work" className="section wrap">
             <Reveal>
               <div className="section-title-row">
                 <SectionTitle
-                  number="03"
-                  label="SELECTED WORK"
                   title="Selected Work & Open-Source Projects"
                   description="Implementation details, architecture decisions, and source code for selected projects."
                 />
@@ -412,9 +303,7 @@ export default function Portfolio() {
                         aria-label={`Read ${p.name} case study`}
                       >
                         <div className="art-top">
-                          <span>
-                            0{projects.indexOf(p) + 1} / {p.kicker}
-                          </span>
+                          <span>{p.kicker}</span>
                           <ArrowUpRight size={17} />
                         </div>
                         {p.slug === "routemind-ai" ? (
@@ -499,16 +388,94 @@ export default function Portfolio() {
               </AnimatePresence>
             </motion.div>
           </section>
-          <section id="skills" className="section wrap">
+          <section id="about" className="section wrap">
             <Reveal>
               <SectionTitle
-                number="04"
-                label="THE TOOLKIT"
-                title="Tools, Skills & Capabilities"
-                description="Four areas of engineering practice, with the tools and implementation details behind them."
+                title="Engineering Background & Focus"
+                description="My background includes financial data processing, manufacturing software, and applied AI applications."
               />
             </Reveal>
-            <Capabilities />
+            <ul className="focus-list" aria-label="Engineering focus">
+              <li>
+                <span className="focus-icon">
+                  <Sparkles size={18} />
+                </span>
+                <div>
+                  <strong>Agent workflows</strong>
+                  <span>Typed inputs and validation</span>
+                </div>
+              </li>
+              <li>
+                <span className="focus-icon">
+                  <Database size={18} />
+                </span>
+                <div>
+                  <strong>Financial data platforms</strong>
+                  <span>55M+ daily calculations</span>
+                </div>
+              </li>
+              <li>
+                <span className="focus-icon">
+                  <Code2 size={18} />
+                </span>
+                <div>
+                  <strong>Backend services</strong>
+                  <span>Processing, APIs, and event streams</span>
+                </div>
+              </li>
+            </ul>
+            <Reveal className="bento">
+              <article className="bento-main panel">
+                <span className="tiny-label">
+                  <Code2 size={14} /> ENGINEERING APPROACH
+                </span>
+                <h3>Backend systems and applied AI</h3>
+                <p>
+                  I build distributed processing systems, backend services, and
+                  AI-assisted workflows. At Bank of America, my work covered
+                  task scheduling, financial calculations, event streams, and
+                  margin processing.
+                </p>
+                <p>
+                  My engineering priorities are explicit data contracts,
+                  predictable failure handling, and enough operational
+                  visibility to diagnose problems after deployment.
+                </p>
+                <a href={profile.resume} download className="inline-link">
+                  Download my résumé <ArrowUpRight size={14} />
+                </a>
+              </article>
+              <article className="panel focus-panel">
+                <span className="tiny-label">
+                  <Sparkles size={14} /> CURRENT FOCUS
+                </span>
+                <h3>Agent workflows and tool integration</h3>
+                <p>
+                  I’m focused on typed extraction, retrieval, MCP tool
+                  integration, and evaluations. I use validation and human
+                  review where an agent’s output can change an operational
+                  workflow.
+                </p>
+                <div className="mini-pipeline">
+                  <span>Context</span>
+                  <ArrowRight size={12} />
+                  <span>Reason</span>
+                  <ArrowRight size={12} />
+                  <span>Act</span>
+                </div>
+              </article>
+              <article className="panel education-panel">
+                <GraduationCap size={25} />
+                <div>
+                  <span className="tiny-label">ALWAYS LEARNING</span>
+                  <h3>M.S. Computer Science</h3>
+                  <p>George Mason University</p>
+                  <small>Machine Learning concentration</small>
+                </div>
+                <span className="education-year">2026</span>
+              </article>
+              <EngineeringPrinciples />
+            </Reveal>
           </section>
           <section id="assistant" className="section wrap assistant-section">
             <Reveal className="assistant-copy">
@@ -539,6 +506,27 @@ export default function Portfolio() {
             <Reveal>
               <Assistant />
             </Reveal>
+          </section>
+          <section id="more" className="section wrap" aria-label="Coming soon">
+            <div className="project-grid">
+              <Link href="/blogs" className="project-card panel upcoming-link">
+                <div>
+                  <h2>Blogs</h2>
+                  <p>Coming soon</p>
+                </div>
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+              <Link
+                href="/100-things-to-do"
+                className="project-card panel upcoming-link"
+              >
+                <div>
+                  <h2>100 Things to do</h2>
+                  <p>Coming soon</p>
+                </div>
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+            </div>
           </section>
           <section id="contact" className="section wrap contact-section">
             <Reveal>

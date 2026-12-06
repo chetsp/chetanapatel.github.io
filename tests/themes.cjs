@@ -14,7 +14,7 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
   });
   const context = await browser.newContext({
     reducedMotion: "reduce",
-    colorScheme: "light",
+    colorScheme: "dark",
   });
   const page = await context.newPage();
   const errors = [];
@@ -23,22 +23,22 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
   await page.waitForLoadState("networkidle");
   assert.equal(
     await page.locator("html").getAttribute("class"),
-    "dark",
-    "Default remains dark regardless of system preference",
+    "light",
+    "Default remains light regardless of system preference",
   );
   assert.equal(await page.locator(".tour-bar").count(), 0);
   const toggle = page.getByRole("button", { name: "Toggle color theme" });
-  assert(await toggle.locator(".sun-icon").isVisible());
+  assert(await toggle.locator(".moon-icon").isVisible());
   await toggle.focus();
   await page.keyboard.press("Enter");
-  assert.equal(await page.locator("html").getAttribute("class"), "light");
+  assert.equal(await page.locator("html").getAttribute("class"), "dark");
   assert.equal(
     await page.evaluate(() => localStorage.getItem("theme")),
-    "light",
+    "dark",
   );
   await page.reload();
-  assert.equal(await page.locator("html").getAttribute("class"), "light");
-  assert(await toggle.locator(".moon-icon").isVisible());
+  assert.equal(await page.locator("html").getAttribute("class"), "dark");
+  assert(await toggle.locator(".sun-icon").isVisible());
   async function contrastAudit() {
     const failures = await page.evaluate(() => {
       function rgba(s) {
@@ -112,7 +112,7 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
         await page
           .locator("body")
           .evaluate((e) => getComputedStyle(e).backgroundColor),
-        theme === "light" ? "rgb(255, 255, 255)" : "rgb(9, 9, 11)",
+        theme === "light" ? "rgb(255, 252, 246)" : "rgb(18, 19, 21)",
       );
       assert(
         !(await page.evaluate(
@@ -165,28 +165,28 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
     console.log(`PASS ${theme}: all case studies`);
     await page.goto(base);
   }
-  // Block all hydration bundles: the inline theme script must still apply saved light mode.
+  // Block all hydration bundles: the inline theme script must still apply saved dark mode.
   const beforeHydration = await browser.newContext({ reducedMotion: "reduce" });
   await beforeHydration.addInitScript(() =>
-    localStorage.setItem("theme", "light"),
+    localStorage.setItem("theme", "dark"),
   );
   const firstPaint = await beforeHydration.newPage();
   await firstPaint.route("**/_next/**/*.js", (route) => route.abort());
   await firstPaint.goto(base, { waitUntil: "load" });
   assert.equal(
     await firstPaint.locator("html").getAttribute("class"),
-    "light",
+    "dark",
     "Saved theme applies before React hydration",
   );
   assert.equal(
     await firstPaint
       .locator("body")
       .evaluate((e) => getComputedStyle(e).backgroundColor),
-    "rgb(255, 255, 255)",
+    "rgb(18, 19, 21)",
   );
   assert.deepEqual(errors, []);
   console.log(
-    "PASS default dark, keyboard toggle, storage/reload, pre-hydration light theme, no JavaScript errors",
+    "PASS default light, keyboard toggle, storage/reload, pre-hydration dark theme, no JavaScript errors",
   );
   await browser.close();
 })().catch((e) => {

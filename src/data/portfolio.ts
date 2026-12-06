@@ -21,8 +21,7 @@ export type Project = {
 };
 export const profile = {
   website: "https://chetsp.github.io/chetanapatel.github.io",
-  name: "Chetana Kamraj Patel",
-  shortName: "Chetana Patel",
+  name: "Chetana Patel",
   title: "Software & Applied AI Engineer",
   tagline:
     "8+ years scaling mission-critical financial infrastructure at Bank of America, now building reliable AI agents and factory software.",

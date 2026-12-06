@@ -5,9 +5,7 @@ import { siteUrl, structuredDataJson } from "@/data/structured-data";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
-import "@fontsource/sora/400.css";
-import "@fontsource/sora/500.css";
-import "@fontsource/sora/600.css";
+import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
