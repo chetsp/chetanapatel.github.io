@@ -3212,27 +3212,6 @@ em {
   --lilac: #c8b6ff;
   --cobalt: #2f4bff;
   --ink: #14110f;
-  --color-strength: 67%;
-  --heading-strength: 80%;
-}
-:root.dark {
-  --color-strength: 22%;
-  --heading-strength: 33%;
-}
-
-.hero-intro {
-  display: inline-block;
-  max-width: 100%;
-  padding: 4px 14px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--sky);
-  color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-.availability {
-  background: var(--pink);
-  color: var(--ink);
 }
 .button.primary {
   background: var(--lemon);
@@ -3282,11 +3261,7 @@ em {
 .project-card,
 .expertise-card,
 .case-summary {
-  background: color-mix(
-    in srgb,
-    var(--card-accent, var(--sky)) var(--color-strength),
-    var(--panel)
-  );
+  background: var(--panel);
 }
 .case-summary {
   border: 2px solid var(--card-edge);
@@ -3297,7 +3272,7 @@ em {
   padding: 2px 8px;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
-  background: var(--card-accent, var(--sky));
+  background: var(--lemon);
   color: var(--ink);
 }
 .project-info .tiny-label,
@@ -3333,38 +3308,146 @@ em {
   color: inherit;
 }
 
-#experience,
-#skills,
-#work,
-#contact {
-  --heading-accent: var(--lemon);
+/* Neutral surfaces keep attention on the badges and primary action. */
+.project-card .project-art {
+  background: var(--panel);
 }
-#skills {
-  --heading-accent: var(--mint);
+.hero-buttons .secondary {
+  background: var(--panel);
+  color: var(--text);
 }
-#work {
-  --heading-accent: var(--sky);
+.hero-buttons .secondary:hover {
+  background: var(--surface-raised);
+  color: var(--text);
 }
-#contact {
-  --heading-accent: var(--pink);
+.hero-badges,
+.journey-filters,
+.role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.section-heading h2,
-.contact-section h2 {
-  width: fit-content;
-  background: linear-gradient(
-    transparent 73%,
-    color-mix(
-        in srgb,
-        var(--heading-accent) var(--heading-strength),
-        transparent
-      )
-      73%
-  );
+.hero-badges {
+  justify-content: center;
+}
+.hero-badge,
+.journey-filters button,
+.role-category,
+.nav-clock {
+  border: 1.5px solid var(--card-edge);
+  border-radius: 999px;
+}
+.hero-badge,
+.role-category {
+  border-color: var(--ink);
+  background: var(--lilac);
+  color: var(--ink);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.hero-badge + .hero-badge {
+  background: var(--sky);
+}
+.role-badges {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.role-category {
+  padding: 2px 8px;
+}
+[data-category="Education"] .role-category,
+.journey-filters button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--ink);
+}
+.journey-filters {
+  margin-bottom: 24px;
+}
+.journey-filters button {
+  background: var(--panel);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.experience-timeline::before {
+  width: 2px;
+  background: var(--card-edge);
+}
+.timeline-marker::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card-accent, var(--sky));
+  transform: translateX(-50%);
+}
+.experience-timeline::before {
+  top: 16px;
+}
+.section-heading .section-kicker {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font:
+    600 11px/1.4 "Inter",
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+.section-heading em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent-text);
 }
 .contact-section .email-row {
-  background: color-mix(
-    in srgb,
-    var(--pink) var(--color-strength),
-    var(--panel)
-  );
+  background: var(--panel);
+}
+.nav-clock {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 85px;
+  justify-content: center;
+  padding: 4px 6px;
+  background: var(--panel);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .navbar {
+    height: auto;
+    min-height: 56px;
+    padding-block: 7px;
+    flex-wrap: wrap;
+  }
+  .nav-clock {
+    order: 1;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 480px) {
+  .nav-clock {
+    order: 0;
+    margin-inline: 0;
+    min-width: 0;
+    font-size: 9px;
+  }
+  .nav-clock svg {
+    display: none;
+  }
+  .navbar .brand {
+    flex: 1 0 100%;
+  }
+  .navbar .resume-button {
+    margin-left: auto;
+  }
+  .role-badges {
+    justify-content: flex-start;
+  }
 }

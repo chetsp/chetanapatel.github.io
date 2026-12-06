@@ -141,6 +141,24 @@ const staticSite = process.env.STATIC_SITE === "true";
       .evaluateAll((sections) => sections.map((section) => section.id)),
     ["home", "experience", "skills", "work", "contact"],
   );
+  const journey = page.getByRole("group", { name: "Filter journey" });
+  await journey.getByRole("button", { name: "Education", exact: true }).click();
+  assert.equal(await page.locator("#journey-timeline article").count(), 1);
+  assert.match(
+    await page.locator("#journey-timeline").innerText(),
+    /George Mason University/,
+  );
+  await journey
+    .getByRole("button", { name: "Experience", exact: true })
+    .click();
+  assert.equal(await page.locator("#journey-timeline article").count(), 3);
+  assert.equal(await page.locator("#george-mason").count(), 0);
+  await journey.getByRole("button", { name: "All", exact: true }).click();
+  assert.equal(await page.locator("#journey-timeline article").count(), 4);
+  assert.match(
+    await page.locator(".nav-clock").innerText(),
+    /\d{1,2}:\d{2} (AM|PM) PT/,
+  );
   const desktopNav = page.locator(".nav-links");
   assert.deepEqual(await desktopNav.getByRole("link").allTextContents(), [
     "Experience",

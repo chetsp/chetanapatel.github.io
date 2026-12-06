@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { categories, Category, profile, projects } from "@/data/portfolio";
 import ThemeToggle from "./theme-toggle";
+import PacificClock from "./pacific-clock";
 import ExperienceTimeline from "./experience-timeline";
 import Capabilities from "./capabilities";
 const nav = [
@@ -28,12 +29,15 @@ const nav = [
 function SectionTitle({
   title,
   description,
+  eyebrow,
 }: {
-  title: string;
+  title: React.ReactNode;
+  eyebrow?: string;
   description?: string;
 }) {
   return (
     <div className="section-heading">
+      {eyebrow && <p className="section-kicker">{eyebrow}</p>}
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </div>
@@ -113,6 +117,7 @@ export default function Portfolio() {
             <a href={profile.resume} className="resume-button" download>
               Résumé <ArrowDownToLine size={14} />
             </a>
+            <PacificClock />
             <ThemeToggle />
             <button
               className="menu-toggle"
@@ -137,10 +142,11 @@ export default function Portfolio() {
         <main id="main">
           <section className="hero wrap" id="home">
             <div className="hero-content">
-              <div className="availability">
-                <span className="status-dot" />
-                Open to full-time Software & Applied AI roles
-                <ArrowUpRight size={12} />
+              <div className="hero-badges">
+                <span className="hero-badge">
+                  Role · Member of Technical Staff
+                </span>
+                <span className="hero-badge">Based in · San Francisco, CA</span>
               </div>
               <h1>{profile.name}</h1>
               <p className="hero-intro">{profile.title}</p>
@@ -158,7 +164,12 @@ export default function Portfolio() {
           <section id="experience" className="section wrap">
             <Reveal>
               <SectionTitle
-                title="Experience & Education"
+                eyebrow="THE STORY SO FAR"
+                title={
+                  <>
+                    My <em>Journey</em>
+                  </>
+                }
                 description="Roles, responsibilities, and the systems I worked on."
               />
             </Reveal>
@@ -182,7 +193,8 @@ export default function Portfolio() {
             <Reveal>
               <div className="section-title-row">
                 <SectionTitle
-                  title="Selected Work & Open-Source Projects"
+                  eyebrow="THINGS I'VE BUILT"
+                  title="Selected Works"
                   description="Implementation details, architecture decisions, and source code for selected projects."
                 />
                 <a
