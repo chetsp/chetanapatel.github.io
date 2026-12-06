@@ -199,11 +199,31 @@ const staticSite = process.env.STATIC_SITE === "true";
   const pdf = await page.request.get(new URL(resumePath, base).href);
   assert.equal(pdf.status(), 200);
   assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");
+  const contact = page.locator("#contact");
+  assert.equal(await contact.locator(".contact-card").count(), 3);
+  const linkedin = "https://www.linkedin.com/in/cschetanapatel/";
   assert.equal(
-    await page
-      .locator('a[href="https://www.linkedin.com/in/cschetanapatel/"]')
-      .count(),
-    1,
+    await contact
+      .getByRole("link", { name: "LinkedIn Professional networking" })
+      .getAttribute("href"),
+    linkedin,
+  );
+  const callout = contact.locator(".contact-callout");
+  assert.equal(
+    await callout.locator("p").innerText(),
+    "Every great system begins as an unseen idea brought to life through focused, selfless craft. Let’s build what’s next.",
+  );
+  assert.equal(
+    await callout
+      .getByRole("link", { name: "Start a Conversation" })
+      .getAttribute("href"),
+    "mailto:patelkchetana@gmail.com",
+  );
+  assert.equal(
+    await callout
+      .getByRole("link", { name: "Connect on LinkedIn" })
+      .getAttribute("href"),
+    linkedin,
   );
   for (const slug of ["routemind-ai", "gita-guru", "ai-modernization"]) {
     const r = await page.goto(base + "/work/" + slug);

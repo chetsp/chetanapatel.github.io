@@ -1359,6 +1359,55 @@ em {
   color: var(--text-secondary);
   font-size: 13px;
 }
+.contact-callout {
+  margin-bottom: 24px;
+  padding: clamp(26px, 5vw, 48px) clamp(16px, 5vw, 48px);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: var(--lemon);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.contact-callout > p {
+  max-width: 38ch;
+  margin: 0 auto;
+  font:
+    italic 700 clamp(23px, 3vw, 36px) / 1.25 Georgia,
+    serif;
+  text-wrap: balance;
+}
+.contact-callout-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.contact-callout-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.contact-callout-actions > .contact-callout-primary {
+  background: var(--ink);
+  color: #fff;
+}
+.contact-callout-actions > a:hover {
+  background: var(--mint);
+  color: var(--ink);
+}
+.contact-callout-actions > .contact-callout-primary:hover {
+  background: var(--cobalt);
+  color: #fff;
+}
 .contact-actions {
   display: flex;
   justify-content: center;

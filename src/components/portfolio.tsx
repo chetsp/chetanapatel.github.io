@@ -382,6 +382,23 @@ export default function Portfolio() {
                   </a>
                 ))}
               </div>
+              <div className="contact-callout">
+                <p>
+                  Every great system begins as an unseen idea brought to life
+                  through focused, selfless craft. Let’s build what’s next.
+                </p>
+                <div className="contact-callout-actions">
+                  <a
+                    className="contact-callout-primary"
+                    href={`mailto:${profile.email}`}
+                  >
+                    Start a Conversation
+                  </a>
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                    Connect on LinkedIn
+                  </a>
+                </div>
+              </div>
               <div className="contact-actions">
                 <a className="button secondary" href={profile.resume} download>
                   <ArrowDownToLine size={16} aria-hidden="true" /> Résumé
