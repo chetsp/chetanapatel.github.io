@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import {
@@ -7,33 +7,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Code2,
   Copy,
-  Database,
   Github,
-  GraduationCap,
   Linkedin,
   Menu,
-  MessageSquare,
   Sparkles,
   X,
 } from "lucide-react";
-import {
-  categories,
-  Category,
-  profile,
-  projects,
-  heroMetrics,
-  HiringLens,
-} from "@/data/portfolio";
-import Assistant from "./assistant";
-import HiringLenses from "./hiring-lenses";
+import { categories, Category, profile, projects } from "@/data/portfolio";
 import ThemeToggle from "./theme-toggle";
 import ExperienceTimeline from "./experience-timeline";
-import ExperienceLogos from "./experience-logos";
 import Capabilities from "./capabilities";
-import EngineeringPrinciples from "./engineering-principles";
-const nav = ["Experience", "Skills", "Work", "About", "Assistant", "Contact"];
+const nav = ["Experience", "Skills", "Work", "Contact"];
 function SectionTitle({
   title,
   description,
@@ -69,15 +54,10 @@ function Reveal({
 }
 export default function Portfolio() {
   const [menu, setMenu] = useState(false);
-  const [lens, setLens] = useState<HiringLens>("all");
   const [filter, setFilter] = useState<Category>("All work");
   const [copied, setCopied] = useState(false);
-  const [drawer, setDrawer] = useState(false);
   const [copyError, setCopyError] = useState("");
   const [active, setActive] = useState("");
-  const close = useRef<HTMLButtonElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const dialog = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -90,38 +70,6 @@ export default function Portfolio() {
       .forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    if (!drawer) return;
-    const previous = document.body.style.overflow;
-    const restoreFocus = trigger.current;
-    document.body.style.overflow = "hidden";
-    close.current?.focus();
-    function key(e: KeyboardEvent) {
-      if (e.key === "Escape") setDrawer(false);
-      if (e.key === "Tab" && dialog.current) {
-        const items = Array.from(
-          dialog.current.querySelectorAll<HTMLElement>(
-            "button:not(:disabled),input:not(:disabled),a[href]",
-          ),
-        );
-        const first = items[0],
-          last = items.at(-1);
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last?.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
-      }
-    }
-    document.addEventListener("keydown", key);
-    return () => {
-      document.body.style.overflow = previous;
-      document.removeEventListener("keydown", key);
-      restoreFocus?.focus();
-    };
-  }, [drawer]);
   async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -133,7 +81,7 @@ export default function Portfolio() {
   }
   return (
     <MotionConfig reducedMotion="user">
-      <div className="site" data-hiring-lens={lens}>
+      <div className="site">
         <header className="nav-shell">
           <nav className="navbar" aria-label="Main navigation">
             <a href="#" className="brand">
@@ -204,26 +152,7 @@ export default function Portfolio() {
                 </a>
               </div>
             </div>
-            <HiringLenses value={lens} onChange={setLens} />
-            <div className="metrics">
-              {heroMetrics.map((m) => (
-                <a
-                  href={`#${m.target}`}
-                  className="metric"
-                  key={m.id}
-                  data-relevance={m.relevance.join(" ")}
-                >
-                  <div>
-                    <strong>{m.value}</strong>
-                    <ArrowUpRight size={16} />
-                  </div>
-                  <p>{m.label}</p>
-                  <span>{m.note}</span>
-                </a>
-              ))}
-            </div>
           </section>
-          <ExperienceLogos />
           <section id="experience" className="section wrap">
             <Reveal>
               <SectionTitle
@@ -236,15 +165,12 @@ export default function Portfolio() {
               <a href={profile.resume} download>
                 Download résumé <ArrowDownToLine size={14} />
               </a>
-              <a href="#assistant">
-                Ask about my experience <ArrowUpRight size={14} />
-              </a>
             </div>
           </section>
           <section id="skills" className="section wrap">
             <Reveal>
               <SectionTitle
-                title="Tools, Skills & Capabilities"
+                title="Technical Expertise"
                 description="Four areas of engineering practice, with the tools and implementation details behind them."
               />
             </Reveal>
@@ -295,7 +221,6 @@ export default function Portfolio() {
                       transition={{ duration: 0.25 }}
                       className={`project-card panel ${p.color}`}
                       key={p.slug}
-                      data-relevance={p.relevance.join(" ")}
                     >
                       <Link
                         href={`/work/${p.slug}`}
@@ -388,125 +313,6 @@ export default function Portfolio() {
               </AnimatePresence>
             </motion.div>
           </section>
-          <section id="about" className="section wrap">
-            <Reveal>
-              <SectionTitle
-                title="Engineering Background & Focus"
-                description="My background includes financial data processing, manufacturing software, and applied AI applications."
-              />
-            </Reveal>
-            <ul className="focus-list" aria-label="Engineering focus">
-              <li>
-                <span className="focus-icon">
-                  <Sparkles size={18} />
-                </span>
-                <div>
-                  <strong>Agent workflows</strong>
-                  <span>Typed inputs and validation</span>
-                </div>
-              </li>
-              <li>
-                <span className="focus-icon">
-                  <Database size={18} />
-                </span>
-                <div>
-                  <strong>Financial data platforms</strong>
-                  <span>55M+ daily calculations</span>
-                </div>
-              </li>
-              <li>
-                <span className="focus-icon">
-                  <Code2 size={18} />
-                </span>
-                <div>
-                  <strong>Backend services</strong>
-                  <span>Processing, APIs, and event streams</span>
-                </div>
-              </li>
-            </ul>
-            <Reveal className="bento">
-              <article className="bento-main panel">
-                <span className="tiny-label">
-                  <Code2 size={14} /> ENGINEERING APPROACH
-                </span>
-                <h3>Backend systems and applied AI</h3>
-                <p>
-                  I build distributed processing systems, backend services, and
-                  AI-assisted workflows. At Bank of America, my work covered
-                  task scheduling, financial calculations, event streams, and
-                  margin processing.
-                </p>
-                <p>
-                  My engineering priorities are explicit data contracts,
-                  predictable failure handling, and enough operational
-                  visibility to diagnose problems after deployment.
-                </p>
-                <a href={profile.resume} download className="inline-link">
-                  Download my résumé <ArrowUpRight size={14} />
-                </a>
-              </article>
-              <article className="panel focus-panel">
-                <span className="tiny-label">
-                  <Sparkles size={14} /> CURRENT FOCUS
-                </span>
-                <h3>Agent workflows and tool integration</h3>
-                <p>
-                  I’m focused on typed extraction, retrieval, MCP tool
-                  integration, and evaluations. I use validation and human
-                  review where an agent’s output can change an operational
-                  workflow.
-                </p>
-                <div className="mini-pipeline">
-                  <span>Context</span>
-                  <ArrowRight size={12} />
-                  <span>Reason</span>
-                  <ArrowRight size={12} />
-                  <span>Act</span>
-                </div>
-              </article>
-              <article className="panel education-panel">
-                <GraduationCap size={25} />
-                <div>
-                  <span className="tiny-label">ALWAYS LEARNING</span>
-                  <h3>M.S. Computer Science</h3>
-                  <p>George Mason University</p>
-                  <small>Machine Learning concentration</small>
-                </div>
-                <span className="education-year">2026</span>
-              </article>
-              <EngineeringPrinciples />
-            </Reveal>
-          </section>
-          <section id="assistant" className="section wrap assistant-section">
-            <Reveal className="assistant-copy">
-              <div className="eyebrow">
-                <span>05</span> PORTFOLIO ASSISTANT
-              </div>
-              <h2>Ask About My Work</h2>
-              <p>
-                Ask about a role, a project’s architecture, or the technical
-                decisions behind it.
-              </p>
-              <div className="assistant-benefits">
-                <span>
-                  <Check size={14} /> Experience and responsibilities
-                </span>
-                <span>
-                  <Check size={14} /> Architecture and implementation
-                </span>
-                <span>
-                  <Check size={14} /> Links to project source code
-                </span>
-              </div>
-              <span className="guide-note">
-                <Sparkles size={13} /> Try a question about RouteMind or
-                financial data processing.
-              </span>
-            </Reveal>
-            <Reveal>
-              <Assistant />
-            </Reveal>
-          </section>
           <section id="more" className="section wrap" aria-label="Coming soon">
             <div className="project-grid">
               <Link href="/blogs" className="project-card panel upcoming-link">
@@ -530,9 +336,6 @@ export default function Portfolio() {
           </section>
           <section id="contact" className="section wrap contact-section">
             <Reveal>
-              <div className="eyebrow">
-                <span>06</span> CONTACT
-              </div>
               <h2>Get in Touch</h2>
               <p>
                 Contact me about software engineering and applied AI roles, or
@@ -587,53 +390,6 @@ export default function Portfolio() {
             </a>
           </span>
         </footer>
-        <button
-          className="floating-guide"
-          ref={trigger}
-          onClick={() => setDrawer(true)}
-          aria-haspopup="dialog"
-        >
-          <Sparkles size={16} />
-          <span>Ask my portfolio</span>
-          <MessageSquare size={14} />
-        </button>
-        <AnimatePresence>
-          {drawer && (
-            <motion.div
-              className="drawer-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setDrawer(false)}
-            >
-              <motion.div
-                ref={dialog}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="drawer-title"
-                className="assistant-drawer"
-                initial={{ x: 60 }}
-                animate={{ x: 0 }}
-                exit={{ x: 60 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="drawer-title">
-                  <h2 id="drawer-title">
-                    <Sparkles size={18} /> Portfolio guide
-                  </h2>
-                  <button
-                    ref={close}
-                    onClick={() => setDrawer(false)}
-                    aria-label="Close portfolio guide"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-                <Assistant compact />
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </MotionConfig>
   );

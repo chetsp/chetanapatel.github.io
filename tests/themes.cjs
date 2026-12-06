@@ -140,11 +140,6 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
         `PASS ${theme} ${width}px: theme, navigation, contrast and layout`,
       );
     }
-    await page.getByRole("button", { name: "Ask my portfolio" }).click();
-    await page.getByRole("dialog").waitFor();
-    await contrastAudit();
-    await page.keyboard.press("Escape");
-    await page.getByRole("dialog").waitFor({ state: "detached" });
     for (const slug of ["routemind-ai", "gita-guru", "ai-modernization"]) {
       await page.goto(base + "/work/" + slug);
       await page.waitForLoadState("networkidle");

@@ -3159,3 +3159,69 @@ em {
   margin: 0;
   color: var(--text-secondary);
 }
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.expertise-card {
+  padding: clamp(18px, 3vw, 30px);
+  border: 2px solid var(--card-edge);
+  box-shadow: 4px 4px 0 var(--card-shadow);
+}
+.expertise-card h3 {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.expertise-card p {
+  color: var(--text-secondary);
+  margin: 10px 0 16px;
+}
+.expertise-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.expertise-tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 5px 9px 5px 5px;
+  border: 1.5px solid var(--card-edge);
+  border-radius: 12px;
+  background: #fff0b3;
+  color: #14110f;
+  line-height: 1.2;
+  font-size: 12px;
+}
+.expertise-card:nth-child(2) .expertise-tools li {
+  background: #c6deff;
+}
+.expertise-card:nth-child(3) .expertise-tools li {
+  background: #ffc7b5;
+}
+.expertise-card:nth-child(4) .expertise-tools li {
+  background: #bcecd2;
+}
+.expertise-context {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+}
+.hero-content {
+  margin-bottom: 0;
+}
+.hero {
+  padding-bottom: clamp(18px, 4vw, 56px);
+}
+@media (max-width: 700px) {
+  .expertise-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

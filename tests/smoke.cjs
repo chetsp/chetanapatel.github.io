@@ -57,7 +57,7 @@ const staticSite = process.env.STATIC_SITE === "true";
       )),
       `No horizontal overflow at ${width}`,
     );
-    assert.equal(await page.locator(".project-card").count(), 3);
+    assert.equal(await page.locator("#work .project-card").count(), 3);
     for (const el of await page.locator(".reveal").all())
       assert.equal(
         await el.evaluate((e) => getComputedStyle(e).opacity),
@@ -88,10 +88,13 @@ const staticSite = process.env.STATIC_SITE === "true";
     .last()
     .click();
   await page.waitForFunction(
-    () => document.querySelectorAll(".project-card").length === 1,
+    () => document.querySelectorAll("#work .project-card").length === 1,
   );
-  assert.equal(await page.locator(".project-card").count(), 1);
-  assert.match(await page.locator(".project-card").innerText(), /RouteMind/);
+  assert.equal(await page.locator("#work .project-card").count(), 1);
+  assert.match(
+    await page.locator("#work .project-card").innerText(),
+    /RouteMind/,
+  );
   for (const [category, name] of [
     ["Applied AI", "Gita Guru"],
     ["Product Engineering", "Survey Application Modernization"],
@@ -101,31 +104,16 @@ const staticSite = process.env.STATIC_SITE === "true";
       .getByRole("button", { name: category, exact: true })
       .click();
     await page.waitForFunction((name) => {
-      const cards = document.querySelectorAll(".project-card");
+      const cards = document.querySelectorAll("#work .project-card");
       return cards.length === 1 && cards[0].textContent.includes(name);
     }, name);
   }
   await page.getByRole("button", { name: /All work/ }).click();
-  assert.equal(await page.locator(".project-card").count(), 3);
+  assert.equal(await page.locator("#work .project-card").count(), 3);
   assert.equal(await page.getByRole("tablist").count(), 0);
   assert.equal(await page.locator(".experience-timeline article").count(), 4);
   for (const role of await page.locator(".experience-timeline article").all()) {
     assert(await role.isVisible(), "Every experience entry is expanded");
-  }
-  for (const link of await page.locator(".metrics a").all()) {
-    const hash = await link.getAttribute("href");
-    if (/55M|52%|800K/.test(await link.innerText())) {
-      assert.equal(hash, "#bank-of-america-senior");
-      await link.click();
-      assert.equal(new URL(page.url()).hash, hash);
-      const top = await page
-        .locator(hash)
-        .evaluate((el) => el.getBoundingClientRect().top);
-      assert(
-        top >= 70 && top < 200,
-        "Metric lands on the senior experience card",
-      );
-    }
   }
   assert.match(
     await page.locator("#bank-of-america-senior").innerText(),
@@ -139,51 +127,41 @@ const staticSite = process.env.STATIC_SITE === "true";
     await page.locator("#bank-of-america-senior").innerText(),
     /\$800K annual infrastructure savings/,
   );
-  assert.equal(await page.locator("#skills .tool-tile").count(), 33);
-  for (const badge of await page.locator("#skills .tool-tile").all())
-    assert(await badge.isVisible());
-  assert.equal(await page.locator("#skills-proof").count(), 1);
-  assert.equal(await page.locator("#skills .tool-experience").count(), 33);
+  assert.equal(await page.locator("#skills .expertise-tools > li").count(), 33);
+  assert.equal(await page.locator("#skills .expertise-context").count(), 33);
   assert.equal(
     await page
-      .locator("#skills .tool-tile")
-      .filter({ hasText: "Codex" })
+      .locator("#about,#assistant,.floating-guide,.metrics,.hiring-lenses")
       .count(),
-    1,
+    0,
   );
-  assert.equal(
+  assert.deepEqual(
     await page
-      .locator("#skills .tool-tile")
-      .filter({ hasText: "Gemini" })
-      .count(),
-    1,
+      .locator("main > section")
+      .evaluateAll((sections) => sections.map((section) => section.id)),
+    ["home", "experience", "skills", "work", "more", "contact"],
   );
-  await page
-    .locator("#assistant")
-    .getByRole("button", { name: /What did Chetana build at Tesla/ })
-    .click();
-  await page
-    .locator("#assistant .message.guide")
-    .filter({ hasText: "Carrier Rate Creation" })
-    .waitFor();
-  assert.match(
-    await page.locator("#assistant .chat-top").innerText(),
-    /Local guide/,
-  );
-  await page.getByRole("button", { name: "Ask my portfolio" }).click();
-  await page.getByRole("dialog").waitFor();
-  assert.equal(
-    await page.locator(":focus").getAttribute("aria-label"),
-    "Close portfolio guide",
-  );
-  await page.keyboard.press("Escape");
-  await page.getByRole("dialog").waitFor({ state: "detached" });
-  assert.equal(await page.getByRole("dialog").count(), 0);
-  assert.match(await page.locator(":focus").innerText(), /Ask my portfolio/);
+  for (const [title, route] of [
+    ["Blogs", "blogs"],
+    ["100 Things to do", "100-things-to-do"],
+  ]) {
+    await page
+      .locator("#more")
+      .getByRole("link", { name: title + " Coming soon", exact: true })
+      .click();
+    await page.waitForURL(new RegExp("/" + route + "/?$"));
+    assert.equal(
+      await page.getByRole("heading", { level: 1 }).innerText(),
+      title,
+    );
+    assert(await page.getByText("Coming soon", { exact: true }).isVisible());
+    await page.getByRole("link", { name: "Back to the portfolio" }).click();
+    await page.waitForURL(/#more$/);
+  }
   const resumePath =
     new URL(base).pathname.replace(/\/$/, "") + "/Chetana_Patel_Resume.pdf";
   const resumeLinks = page.locator(`a[href="${resumePath}"]`);
-  assert.equal(await resumeLinks.count(), 5);
+  assert.equal(await resumeLinks.count(), 4);
   for (const link of await resumeLinks.all())
     assert.equal(await link.getAttribute("download"), "");
   const downloadPromise = page.waitForEvent("download");
@@ -237,7 +215,7 @@ const staticSite = process.env.STATIC_SITE === "true";
     `PASS ${checkedLinks.size} internal routes and assets resolved without errors`,
   );
   console.log(
-    "PASS filters, expanded timeline, metric anchors, visible skills, chat, keyboard drawer, download, social URL, 404, mobile navigation, no JS errors",
+    "PASS filters, expanded timeline, experience metrics, static skills, coming-soon pages, download, social URL, 404, mobile navigation, no JS errors",
   );
   console.log(
     staticSite

@@ -21,15 +21,20 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
     await page.waitForLoadState("networkidle");
     if ((await page.locator("html").getAttribute("class")) !== theme)
       await page.getByRole("button", { name: "Toggle color theme" }).click();
-    assert.equal(await page.locator(".capability-card").count(), 4);
-    assert.equal(await page.locator(".tool-tile").count(), 33);
-    assert.equal(await page.locator("#skills-proof").count(), 1);
+    assert.equal(await page.locator(".expertise-card").count(), 4);
+    assert.equal(await page.locator(".expertise-tools > li").count(), 33);
     assert.equal(
-      await page.locator(".tool-tile").filter({ hasText: "Codex" }).count(),
+      await page
+        .locator(".expertise-tools > li")
+        .filter({ hasText: "Codex" })
+        .count(),
       1,
     );
     assert.equal(
-      await page.locator(".tool-tile").filter({ hasText: "Gemini" }).count(),
+      await page
+        .locator(".expertise-tools > li")
+        .filter({ hasText: "Gemini" })
+        .count(),
       1,
     );
     assert.equal(
@@ -58,13 +63,16 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
         checked.add(url);
       }
     }
-    for (const [index, count] of [9, 6, 7, 11].entries()) {
-      await page.locator(".capability-card").nth(index).click();
-      assert.equal(await page.locator(".tool-tile").count(), count);
-    }
-    await page.getByRole("button", { name: /All tools/ }).click();
-    await page.locator(".tool-tile").filter({ hasText: "Codex" }).hover();
-    assert.equal(await page.locator("#skills-proof").count(), 1);
+    const cards = page.locator(".expertise-card");
+    for (const [index, count] of [9, 6, 7, 11].entries())
+      assert.equal(
+        await cards.nth(index).locator(".expertise-tools > li").count(),
+        count,
+      );
+    const names = await page
+      .locator(".expertise-tools strong")
+      .allTextContents();
+    assert.equal(new Set(names).size, 33);
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });
       assert(
@@ -79,7 +87,7 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
           .screenshot({ path: `/tmp/skills-color-${theme}.png` });
     }
     console.log(
-      `PASS ${theme}: 33 tools, Codex/Gemini, original colors, visible proof, capability filters, local assets and responsive layout`,
+      `PASS ${theme}: 33 tools, Codex/Gemini, original colors, static capability groups, local assets and responsive layout`,
     );
   }
   assert.deepEqual(errors, []);
