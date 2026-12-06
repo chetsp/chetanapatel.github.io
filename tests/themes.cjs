@@ -42,6 +42,13 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(
   async function contrastAudit() {
     const failures = await page.evaluate(() => {
       function rgba(s) {
+        if (s.startsWith("color(srgb ")) {
+          const [r, g, b, a = 1] = s
+            .slice(11, -1)
+            .split(/[\s/]+/)
+            .map(Number);
+          return [r * 255, g * 255, b * 255, a];
+        }
         const n = s.match(/[\d.]+/g)?.map(Number) || [];
         return n.length >= 3 ? [n[0], n[1], n[2], n[3] ?? 1] : [0, 0, 0, 0];
       }

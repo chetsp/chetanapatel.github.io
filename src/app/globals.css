@@ -3145,21 +3145,6 @@ em {
   }
 }
 
-.upcoming-link {
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(18px, 3vw, 28px);
-}
-.upcoming-link h2 {
-  font-size: clamp(24px, 3vw, 34px);
-}
-.upcoming-link p {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
 .expertise-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3193,21 +3178,12 @@ em {
   gap: 7px;
   max-width: 100%;
   padding: 5px 9px 5px 5px;
-  border: 1.5px solid var(--card-edge);
+  border: 1.5px solid var(--ink);
   border-radius: 12px;
-  background: #fff0b3;
-  color: #14110f;
+  background: var(--card-accent);
+  color: var(--ink);
   line-height: 1.2;
   font-size: 12px;
-}
-.expertise-card:nth-child(2) .expertise-tools li {
-  background: #c6deff;
-}
-.expertise-card:nth-child(3) .expertise-tools li {
-  background: #ffc7b5;
-}
-.expertise-card:nth-child(4) .expertise-tools li {
-  background: #bcecd2;
 }
 .expertise-context {
   display: block;
@@ -3224,4 +3200,171 @@ em {
   .expertise-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Accent colors and theme-aware surfaces for portfolio cards. */
+:root {
+  --lemon: #ffd84d;
+  --mint: #8be3b4;
+  --sky: #9ad8ff;
+  --coral: #ff9d87;
+  --pink: #ff9fd6;
+  --lilac: #c8b6ff;
+  --cobalt: #2f4bff;
+  --ink: #14110f;
+  --color-strength: 67%;
+  --heading-strength: 80%;
+}
+:root.dark {
+  --color-strength: 22%;
+  --heading-strength: 33%;
+}
+
+.hero-intro {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.availability {
+  background: var(--pink);
+  color: var(--ink);
+}
+.button.primary {
+  background: var(--lemon);
+  color: var(--ink);
+  border: 2px solid var(--card-edge);
+  box-shadow: 4px 4px 0 var(--card-shadow);
+}
+.button.primary:hover,
+.button.primary:focus-visible {
+  background: var(--cobalt);
+  color: #fff;
+}
+.hero-buttons .secondary {
+  background: var(--mint);
+  color: var(--ink);
+}
+.hero-buttons .secondary:hover {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+#tesla,
+.project-card.amber,
+.case-main.amber,
+.expertise-card:nth-child(3) {
+  --card-accent: var(--coral);
+}
+#george-mason,
+.project-card.violet,
+.case-main.violet,
+.expertise-card:nth-child(4) {
+  --card-accent: var(--lilac);
+}
+#bank-of-america-senior,
+.expertise-card:nth-child(2) {
+  --card-accent: var(--sky);
+}
+#bank-of-america-engineer,
+.project-card.lime,
+.case-main.lime {
+  --card-accent: var(--mint);
+}
+.expertise-card:first-child {
+  --card-accent: var(--lemon);
+}
+.experience-timeline .experience-card,
+.project-card,
+.expertise-card,
+.case-summary {
+  background: color-mix(
+    in srgb,
+    var(--card-accent, var(--sky)) var(--color-strength),
+    var(--panel)
+  );
+}
+.case-summary {
+  border: 2px solid var(--card-edge);
+  box-shadow: 4px 4px 0 var(--card-shadow);
+}
+.experience-timeline .role-date {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card-accent, var(--sky));
+  color: var(--ink);
+}
+.project-info .tiny-label,
+.case-main > .eyebrow {
+  background: var(--card-accent, var(--lemon));
+  color: var(--ink);
+}
+.case-main > .eyebrow {
+  width: fit-content;
+  padding: 5px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+.project-info .tags > span,
+.case-main .tags > span {
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--sky);
+}
+.tags > span:nth-child(3n + 2) {
+  background: var(--lemon);
+}
+.tags > span:nth-child(3n) {
+  background: var(--pink);
+}
+#work .filters > button.selected {
+  background: var(--sky);
+  color: var(--ink);
+}
+#work .filters > button.selected > span {
+  background: var(--lemon);
+  color: inherit;
+}
+
+#experience,
+#skills,
+#work,
+#contact {
+  --heading-accent: var(--lemon);
+}
+#skills {
+  --heading-accent: var(--mint);
+}
+#work {
+  --heading-accent: var(--sky);
+}
+#contact {
+  --heading-accent: var(--pink);
+}
+.section-heading h2,
+.contact-section h2 {
+  width: fit-content;
+  background: linear-gradient(
+    transparent 73%,
+    color-mix(
+        in srgb,
+        var(--heading-accent) var(--heading-strength),
+        transparent
+      )
+      73%
+  );
+}
+.contact-section .email-row {
+  background: color-mix(
+    in srgb,
+    var(--pink) var(--color-strength),
+    var(--panel)
+  );
 }

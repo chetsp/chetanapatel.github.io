@@ -18,7 +18,13 @@ import { categories, Category, profile, projects } from "@/data/portfolio";
 import ThemeToggle from "./theme-toggle";
 import ExperienceTimeline from "./experience-timeline";
 import Capabilities from "./capabilities";
-const nav = ["Experience", "Skills", "Work", "Contact"];
+const nav = [
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Work", href: "#work" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Contact", href: "#contact" },
+];
 function SectionTitle({
   title,
   description,
@@ -94,14 +100,14 @@ export default function Portfolio() {
               </span>
             </a>
             <div className="nav-links">
-              {nav.map((n) => (
-                <a
-                  key={n}
-                  href={`#${n.toLowerCase()}`}
-                  className={active === n.toLowerCase() ? "active" : ""}
+              {nav.map(({ label, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={href === `#${active}` ? "active" : ""}
                 >
-                  {n}
-                </a>
+                  {label}
+                </Link>
               ))}
             </div>
             <a href={profile.resume} className="resume-button" download>
@@ -119,15 +125,11 @@ export default function Portfolio() {
           </nav>
           {menu && (
             <div className="mobile-menu">
-              {nav.map((n) => (
-                <a
-                  href={`#${n.toLowerCase()}`}
-                  key={n}
-                  onClick={() => setMenu(false)}
-                >
-                  {n}
+              {nav.map(({ label, href }) => (
+                <Link href={href} key={href} onClick={() => setMenu(false)}>
+                  {label}
                   <ArrowUpRight size={15} />
-                </a>
+                </Link>
               ))}
             </div>
           )}
@@ -312,27 +314,6 @@ export default function Portfolio() {
                   ))}
               </AnimatePresence>
             </motion.div>
-          </section>
-          <section id="more" className="section wrap" aria-label="Coming soon">
-            <div className="project-grid">
-              <Link href="/blogs" className="project-card panel upcoming-link">
-                <div>
-                  <h2>Blogs</h2>
-                  <p>Coming soon</p>
-                </div>
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </Link>
-              <Link
-                href="/100-things-to-do"
-                className="project-card panel upcoming-link"
-              >
-                <div>
-                  <h2>100 Things to do</h2>
-                  <p>Coming soon</p>
-                </div>
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </Link>
-            </div>
           </section>
           <section id="contact" className="section wrap contact-section">
             <Reveal>

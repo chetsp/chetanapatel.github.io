@@ -139,25 +139,33 @@ const staticSite = process.env.STATIC_SITE === "true";
     await page
       .locator("main > section")
       .evaluateAll((sections) => sections.map((section) => section.id)),
-    ["home", "experience", "skills", "work", "more", "contact"],
+    ["home", "experience", "skills", "work", "contact"],
   );
-  for (const [title, route] of [
-    ["Blogs", "blogs"],
-    ["100 Things to do", "100-things-to-do"],
-  ]) {
-    await page
-      .locator("#more")
-      .getByRole("link", { name: title + " Coming soon", exact: true })
-      .click();
-    await page.waitForURL(new RegExp("/" + route + "/?$"));
-    assert.equal(
-      await page.getByRole("heading", { level: 1 }).innerText(),
-      title,
-    );
-    assert(await page.getByText("Coming soon", { exact: true }).isVisible());
-    await page.getByRole("link", { name: "Back to the portfolio" }).click();
-    await page.waitForURL(/#more$/);
-  }
+  const desktopNav = page.locator(".nav-links");
+  assert.deepEqual(await desktopNav.getByRole("link").allTextContents(), [
+    "Experience",
+    "Skills",
+    "Work",
+    "Blogs",
+    "Contact",
+  ]);
+  await desktopNav.getByRole("link", { name: "Blogs", exact: true }).click();
+  await page.waitForURL(/\/blogs\/?$/);
+  assert.equal(
+    await page.getByRole("heading", { level: 1 }).innerText(),
+    "Blogs",
+  );
+  assert(await page.getByText("Coming soon", { exact: true }).isVisible());
+  await page.getByRole("link", { name: "Back to the portfolio" }).click();
+  await page.waitForURL(
+    (url) =>
+      url.pathname.replace(/\/$/, "") ===
+      new URL(base).pathname.replace(/\/$/, ""),
+  );
+  assert.equal(
+    (await page.request.get(base + "/100-things-to-do/")).status(),
+    404,
+  );
   const resumePath =
     new URL(base).pathname.replace(/\/$/, "") + "/Chetana_Patel_Resume.pdf";
   const resumeLinks = page.locator(`a[href="${resumePath}"]`);
@@ -207,19 +215,28 @@ const staticSite = process.env.STATIC_SITE === "true";
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);
   await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.locator('.mobile-menu a[href="#contact"]').click();
+  const mobileNav = page.locator(".mobile-menu");
+  await mobileNav.getByRole("link", { name: "Contact", exact: true }).click();
   assert.equal(await page.locator(".mobile-menu").count(), 0);
-  assert.equal(new URL(page.url()).hash, "#contact");
+  await page.waitForURL((url) => url.hash === "#contact");
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  assert.deepEqual(
+    (await mobileNav.getByRole("link").allTextContents()).slice(2, 4),
+    ["Work", "Blogs"],
+  );
+  await mobileNav.getByRole("link", { name: "Blogs", exact: true }).click();
+  await page.waitForURL(/\/blogs\/?$/);
+  assert(await page.getByText("Coming soon", { exact: true }).isVisible());
   assert.deepEqual(errors, []);
   console.log(
     `PASS ${checkedLinks.size} internal routes and assets resolved without errors`,
   );
   console.log(
-    "PASS filters, expanded timeline, experience metrics, static skills, coming-soon pages, download, social URL, 404, mobile navigation, no JS errors",
+    "PASS filters, expanded timeline, experience metrics, static skills, Blogs navigation, download, social URL, 404, mobile navigation, no JS errors",
   );
   console.log(
     staticSite
-      ? "SKIPPED server API validation (static export); local guide verified"
+      ? "SKIPPED server API validation (static export)"
       : "PASS server API validation",
   );
   await browser.close();

@@ -57,7 +57,7 @@ npx playwright install chromium
 npm run test:smoke
 ```
 
-For an existing system Chromium, use `CHROMIUM_PATH=/usr/bin/chromium npm run test:smoke`. `BASE_URL` overrides the default test server URL of `http://127.0.0.1:3000`. The smoke test covers five viewport sizes, reduced-motion visibility, anchors, project filtering, expanded experience, metrics, static skills, coming-soon pages, PDF downloads, social links, case studies, validation errors, unknown routes, and mobile navigation. The local-mode checks expect the server to be running without a Gemini key.
+For an existing system Chromium, use `CHROMIUM_PATH=/usr/bin/chromium npm run test:smoke`. `BASE_URL` overrides the default test server URL of `http://127.0.0.1:3000`. The smoke test covers five viewport sizes, reduced-motion visibility, anchors, project filtering, expanded experience, metrics, static skills, Blogs placeholder, PDF downloads, social links, case studies, validation errors, unknown routes, and mobile navigation. The local-mode checks expect the server to be running without a Gemini key.
 
 ## GitHub Pages deployment
 
@@ -65,7 +65,7 @@ The repository now includes `.github/workflows/pages.yml`. Pushing `main` builds
 
 Expected URL: https://chetsp.github.io/chetanapatel.github.io/
 
-The Pages build supports case studies, PDF downloads, project filters and the coming-soon pages. The chat API remains available in a normal Next.js server deployment. API keys are never included in the static client.
+The Pages build supports case studies, PDF downloads, project filters and the Blogs placeholder. The chat API remains available in a normal Next.js server deployment. API keys are never included in the static client.
 
 To reproduce the Pages export locally:
 
